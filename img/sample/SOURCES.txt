@@ -1,0 +1,7 @@
+Sample photos only. Replace them with your own in content.js, part 6.
+All are marked CC0 or public domain by their source.
+sign.webp  https://www.rawpixel.com/image/5926431
+cup.webp   https://www.rawpixel.com/image/5967931
+pack.webp  https://commons.wikimedia.org/w/index.php?curid=32070454
+menu.webp  Rainbow Cafe Menu, DPLA, Wikimedia Commons
+bag.webp   https://commons.wikimedia.org/w/index.php?curid=98847892

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>EventRadar</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preload" href="img/light.webp" as="image">
+<link rel="stylesheet" href="core.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header id="top">
+  <a class="logo" href="#home" aria-label="EventRadar home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M2.5 11.5a13.4 13.4 0 0 1 19 0M6.6 15.6a7.6 7.6 0 0 1 10.8 0"/><circle cx="12" cy="19.4" r="2.1" fill="currentColor" stroke="none" class="rd"/></svg>EVENTRADAR</a>
+  <nav aria-label="Main"><a href="#home">Discover</a><a href="#map" class="hide">Map</a><a href="#plan">My plan</a><a href="#saved" class="hide">Saved</a><a href="#you" class="hide">You</a></nav>
+  <button class="ib" data-do="find" aria-label="Search"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button>
+  <a class="ib bell" href="#you" aria-label="Reminders" id="bell"></a>
+  <a class="pill" href="#submit"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Submit an event</a>
+</header>
+<main>
+  <div id="home">
+    <section id="stage" aria-label="Find events">
+      <div class="scene" aria-hidden="true"><div class="beam"></div><img class="mic" src="img/mic.webp" alt=""></div>
+      <div class="lead"><h1 class="say" id="say">I’m free on <button>Saturday</button><br class="lb">in <button>all of India</button><br>Show me <button>anything</button></h1>
+      <div class="pick"><div class="pk" id="pk"></div><button class="pill w" data-do="show" id="cta">Show events</button></div></div>
+      <div id="now"></div><div id="days" role="group" aria-label="Pick a day. Taller bars have more events"></div>
+    </section>
+    <div id="below"></div>
+  </div>
+  <div id="page" hidden></div>
+</main>
+<footer id="foot"></footer>
+<nav id="tabs" aria-label="Main"></nav>
+<div id="veil" data-do="close"></div>
+<div class="lay" id="pop" role="dialog" aria-label="Choose"></div>
+<div class="lay" id="filt" role="dialog" aria-label="Filters"></div>
+<div class="lay" id="find" role="dialog" aria-label="Search"></div>
+<div class="lay" id="ask" role="dialog" aria-label="Did you register?"></div>
+<div id="toast" role="status"></div>
+<script src="offline.js"></script>
+<script src="core.js"></script>
+<script src="map.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

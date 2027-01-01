@@ -1,0 +1,135 @@
+/* ============================================================================
+   THE MOVING WORDS
+   Each block below is one movement. Times are in seconds: bigger is slower.
+
+     --accent   colour of the word and its lines
+     --main     colour of corner marks and outlines
+   ============================================================================ */
+.fx { --accent: var(--ice); --main: var(--text); position: relative; isolation: isolate; width: max-content; white-space: pre; }
+.fx .kit, .fx .kit span { display: block; }
+.fx .kit { position: absolute; inset: 0; pointer-events: none; letter-spacing: 0; text-shadow: none; }
+.fx .kit svg { display: block; overflow: visible; }
+.fx .w { display: flex; color: var(--accent); }
+.fx .w > span { display: block; position: relative; text-align: center; transform-origin: 50% 88%; }
+
+/* the word in the opening, and how one word swaps for the next */
+.say h1 .fx { position: relative; margin-bottom: .46em; }
+.say h1 .roll { display: grid; overflow: hidden; height: 1.2em; }
+.say h1 .fx.in .roll { overflow: visible; }
+.roll .w { grid-area: 1/1; }
+.roll .w > span { transition: translate .45s cubic-bezier(.2,.85,.2,1) calc(var(--i) * 14ms), opacity .3s calc(var(--i) * 14ms); }
+.roll .w .up { translate: 0 -110%; opacity: 0; }
+.roll .w .dn { translate: 0 115%; }
+
+/* once a movement starts, every letter is already in its place */
+.say h1 .fx.in .w > span { transition: none; }
+
+/* ---- design: the crop frame pulls the letters wider and narrower ---- */
+.fx.in[data-play=design] .w { animation: stretch 5s .5s cubic-bezier(.6,0,.2,1) both; }
+@keyframes stretch { 0%,12% { font-stretch: 104% } 36%,46% { font-stretch: 125% } 70%,80% { font-stretch: 78% } 100% { font-stretch: 104% } }
+/* gentler in the quote list, so the word stays clear of the text beside it */
+.want .fx.in[data-play=design] .w { animation-name: stretch-less; }
+@keyframes stretch-less { 0%,12% { font-stretch: 104% } 36%,46% { font-stretch: 112% } 70%,80% { font-stretch: 76% } 100% { font-stretch: 104% } }
+.fx .crop { position: absolute; inset: .03em -.1em; animation: show .3s both; }
+.crop::before { content: ""; position: absolute; inset: 0; border: 2px dashed var(--accent); opacity: .8; }
+.crop i { position: absolute; width: .2em; height: .2em; border: .05em solid var(--main); z-index: 1; }
+.crop i:nth-child(1) { left: -.05em; top: -.05em; border-right: 0; border-bottom: 0; }
+.crop i:nth-child(2) { right: -.05em; top: -.05em; border-left: 0; border-bottom: 0; }
+.crop i:nth-child(3) { left: -.05em; bottom: -.05em; border-right: 0; border-top: 0; }
+.crop i:nth-child(4) { right: -.05em; bottom: -.05em; border-left: 0; border-top: 0; }
+.crop b { position: absolute; background: var(--accent); opacity: .75; }
+.crop b:nth-of-type(1) { left: 0; right: 0; height: 1.5px; top: 33%; animation: guide1 2.5s ease-in-out infinite alternate; }
+.crop b:nth-of-type(2) { top: 0; bottom: 0; width: 1.5px; left: 33%; animation: guide2 3.1s ease-in-out infinite alternate; }
+@keyframes guide1 { to { top: 72% } }
+@keyframes guide2 { to { left: 74% } }
+.fx .cur { position: absolute; left: calc(100% - .02em); top: calc(100% - .04em); width: .27em; }
+.cur em, .fx .note { background: #d11453; color: #fff; font: 600 max(13px,.15em)/1 Inst, sans-serif; padding: .4em .6em; border-radius: .3em; white-space: nowrap; }
+.cur em { position: absolute; left: .25em; top: .24em; }
+.cur em:empty { display: none; }
+
+/* ---- code: selected, scrambled, one error, fixed ---- */
+.fx.in[data-play=code] .w > span { animation: select 1s calc(.35s + var(--i) * 32ms) steps(1) both; }
+.say h1 .fx.in[data-play=code] .w { text-shadow: none; }
+@keyframes select { 0%,62% { background: var(--accent); color: var(--under, var(--stage)) } 100% { background: none } }
+.fx .caret { position: absolute; left: calc(100% + .08em); top: .14em; width: .08em; height: .86em; background: var(--accent); animation: blink 1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0 } }
+.fx .wave, .fx .fixed { position: absolute; left: 0; top: 1.16em; width: 100%; height: .11em; clip-path: inset(-50% 100% -50% 0); }
+.wave path { fill: none; stroke: #e8345f; stroke-width: 3; vector-effect: non-scaling-stroke; }
+.fx.in .wave { animation: wipe .6s 2.5s ease-out forwards, hide .1s 3.9s forwards; }
+.fx .fixed { height: .05em; top: 1.19em; background: #1fa971; }
+.fx.in .fixed { animation: wipe .5s 3.9s ease-out forwards; }
+.fx .note { position: absolute; right: 0; top: 100%; translate: 0 -20%; font-style: normal; opacity: 0; }
+.fx .note.good { background: #12774e; }
+.fx.in .note.bad { animation: show .1s 3s forwards, hide .1s 3.9s forwards; }
+.fx.in .note.good { animation: show .1s 4.1s forwards; }
+@keyframes wipe { to { clip-path: inset(-50% 0 -50% 0) } }
+@keyframes show { from { opacity: 0 } to { opacity: 1 } }
+@keyframes hide { to { opacity: 0 } }
+
+/* ---- draw: outlines with anchor points, then ink ---- */
+.fx.in[data-play=draw] .w > span { animation: ink 3.6s calc(.3s + var(--i) * 70ms) both; }
+@keyframes ink { 0% { color: var(--accent); -webkit-text-stroke: 0 var(--accent) } 8%,62% { color: transparent; -webkit-text-stroke: .018em var(--accent) } 82%,100% { color: var(--accent); -webkit-text-stroke: 0 var(--accent) } }
+.fx.in[data-play=draw] .w > span::before, .fx.in[data-play=draw] .w > span::after { content: ""; position: absolute; width: max(6px,.075em); aspect-ratio: 1; background: var(--under, var(--stage)); border: max(1.5px,.016em) solid var(--main); opacity: 0; animation: anchor 2.8s calc(.5s + var(--i) * 70ms) both; }
+.fx.in[data-play=draw] .w > span::before { left: 4%; top: 32%; }
+.fx.in[data-play=draw] .w > span::after { right: 4%; bottom: 19%; animation-delay: calc(.65s + var(--i) * 70ms); }
+@keyframes anchor { 0% { opacity: 0; scale: 2.4 } 8%,80% { opacity: 1; scale: 1 } 100% { opacity: 0; scale: .4 } }
+.fx .path { position: absolute; left: 0; top: .96em; width: 100%; color: var(--main); }
+.path .line { fill: none; stroke: currentColor; stroke-width: 6; stroke-linecap: round; stroke-dasharray: 1.02 2; stroke-dashoffset: 1.04; animation: trace 4.2s .3s cubic-bezier(.5,0,.3,1) forwards; }
+@keyframes trace { to { stroke-dashoffset: 0 } }
+.path .tip, .path .handle { fill: var(--under, var(--stage)); stroke: currentColor; stroke-width: 3; }
+.path .tip { offset-path: path("M8 44C90-14 150 84 240 40S390 4 440 40s100 18 150-22"); offset-distance: 0%; animation: tip 4.2s .3s cubic-bezier(.5,0,.3,1) forwards; }
+@keyframes tip { to { offset-distance: 100% } }
+.path .handle { opacity: 0; animation: show .4s 2s forwards; }
+
+/* ---- print: paper, then cyan and pink slide into place ---- */
+.fx .paper { position: absolute; z-index: -1; inset: -.02em -.16em -.04em; background: #ffd23e; rotate: -1.2deg; clip-path: inset(0 100% 0 0); animation: unroll .7s .2s cubic-bezier(.7,0,.2,1) forwards; }
+@keyframes unroll { to { clip-path: inset(0) } }
+.fx.in[data-play=print] .w > span { animation: press 2.3s .45s cubic-bezier(.5,0,.2,1) both; }
+@keyframes press {
+  0% { color: var(--accent); text-shadow: 0 0 #00a5dc, 0 0 #e0195c }
+  18% { color: #14125c; text-shadow: -.1em .04em #00a5dc, .1em -.03em #e0195c }
+  42% { color: #14125c; text-shadow: .06em -.05em #00a5dc, -.06em .05em #e0195c }
+  68% { color: #14125c; text-shadow: -.03em .02em #00a5dc, .03em -.02em #e0195c }
+  100% { color: #14125c; text-shadow: 0 0 #00a5dc, 0 0 #e0195c }
+}
+.fx.in[data-play=print] .w { animation: heavy 1.2s 2.9s cubic-bezier(.3,1.5,.5,1) both; }
+@keyframes heavy { to { font-weight: 820 } }
+.fx .marks { position: absolute; inset: -.05em -.28em; }
+.marks i { position: absolute; width: .26em; height: .26em; animation: trim 1.5s ease-in-out infinite alternate; }
+.marks i::before, .marks i::after { content: ""; position: absolute; background: var(--main); }
+.marks i::before { width: 100%; height: 2.5px; }
+.marks i::after { height: 100%; width: 2.5px; }
+.marks i:nth-child(1) { left: 0; top: 0; --tx: -.07em; --ty: -.07em; }
+.marks i:nth-child(2) { right: 0; top: 0; --tx: .07em; --ty: -.07em; }
+.marks i:nth-child(3) { left: 0; bottom: 0; --tx: -.07em; --ty: .07em; }
+.marks i:nth-child(4) { right: 0; bottom: 0; --tx: .07em; --ty: .07em; }
+.marks i:nth-child(even)::after { right: 0; }
+.marks i:nth-child(n+3)::before { bottom: 0; }
+@keyframes trim { to { translate: var(--tx) var(--ty) } }
+
+/* ---- animate: each letter jumps as the playhead passes under it ---- */
+.fx { --run: 4.2s; }
+.fx.in[data-play=animate] .w > span { animation: jump var(--run) calc(.3s + (var(--i) + .2) / var(--n) * var(--run)) infinite; }
+@keyframes jump {
+  0% { transform: scale(1.12,.78); text-shadow: 0 0 transparent, 0 0 transparent; animation-timing-function: cubic-bezier(.2,.7,.4,1) }
+  6% { transform: translateY(-.34em) scale(.93,1.1); text-shadow: 0 .17em color-mix(in srgb, var(--accent) 38%, transparent), 0 .32em color-mix(in srgb, var(--accent) 16%, transparent); animation-timing-function: cubic-bezier(.6,0,.8,.5) }
+  12% { transform: scale(1.14,.82); text-shadow: 0 0 transparent, 0 0 transparent }
+  16%,100% { transform: none; text-shadow: 0 0 transparent, 0 0 transparent }
+}
+.fx .time { position: absolute; left: 0; right: 0; top: 1.2em; height: .12em; border-bottom: 3px solid color-mix(in srgb, var(--main) 55%, transparent); }
+.time i { position: absolute; bottom: -.085em; width: .13em; height: .13em; background: var(--main); rotate: 45deg; }
+.time i:nth-child(1) { left: 0 } .time i:nth-child(2) { left: 32% } .time i:nth-child(3) { left: 62% } .time i:nth-child(4) { right: 0 }
+.time b { position: absolute; bottom: -.12em; width: 3px; height: .36em; background: #e0195c; left: 0; animation: head var(--run) linear .3s infinite; }
+.time b::before { content: ""; position: absolute; left: -.06em; top: -.05em; width: calc(.12em + 3px); height: .1em; background: #e0195c; border-radius: .03em; }
+@keyframes head { to { left: 100% } }
+
+/* "Pause motion" */
+body.still .say .fx *, body.still .say .fx *::before, body.still .say .fx *::after { animation-play-state: paused !important; }
+
+/* visitors who ask their device for less motion see the finished word */
+@media (prefers-reduced-motion: reduce) {
+  .fx *, .fx *::before, .fx *::after { animation: none !important; }
+  .path .line { stroke-dashoffset: 0 } .path .tip, .wave, .fx .note { display: none } .fx .paper { clip-path: none } .fx .fixed { clip-path: none }
+  .fx.in[data-play=print] .w { color: #14125c }
+}
+@media (max-width: 760px) { .say h1 .fx { font-size: .97em } .fx .note { display: none } }

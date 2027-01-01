@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>EventRadar, website and phone</title>
+<meta name="claude:search" content="A clickable prototype of EventRadar, an event finder for India, shown as a website and as a phone app at once. The website filters by a sentence and a two-week day chart with live previews. The phone app has its own screens: swipe event cards to save or skip, explore by type, a day planner, a city map and a three-step form to submit an event.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+@font-face{font-family:Sans;src:url(fonts/instrument-sans-latin-wght-normal.woff2);font-weight:400 700}
+*{box-sizing:border-box;margin:0}
+body{background:#dedad6;color:#161313;font:500 15px/1.3 Sans,system-ui,sans-serif;color-scheme:light;min-height:100vh}
+#bar{position:sticky;top:0;z-index:5;background:#dedad6;display:flex;gap:6px;justify-content:center;align-items:center;padding:10px 12px;height:64px}
+#bar button{font:inherit;font-weight:600;min-height:44px;padding:0 20px;border:0;border-radius:99px;background:none;color:inherit;cursor:pointer}
+#bar button[aria-pressed=true]{background:#161313;color:#fff}
+#bar button:focus-visible{outline:2px solid #161313;outline-offset:2px}
+#room{display:flex;gap:28px;justify-content:center;align-items:center;padding:6px 20px 28px;flex-wrap:wrap}
+figure{position:relative;flex:none}
+.win{overflow:hidden;position:relative;background:#080606}
+#web .win{border-radius:12px;box-shadow:0 26px 60px -26px rgb(40 15 15/.6)}
+#tel .win{border-radius:38px;box-shadow:0 0 0 9px #161313,0 30px 60px -20px rgb(40 15 15/.7)}
+iframe{border:0;display:block;transform-origin:0 0;position:absolute;left:0;top:0}
+body.one #bar{display:none}body.one #room{padding:0}body.one .win{border-radius:0!important;box-shadow:none!important}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div id="bar" role="group" aria-label="Choose a view"><button data-v="both">Both</button><button data-v="web">Website</button><button data-v="tel">Phone app</button></div>
+<div id="room"><figure id="web"><div class="win"><iframe src="app.html" title="EventRadar website"></iframe></div></figure><figure id="tel"><div class="win"><iframe src="phone.html" title="EventRadar phone app"></iframe></div></figure></div>
+<script>
+{
+const $=s=>document.querySelector(s);let view='both';window.erOne=document.documentElement.clientWidth<=640;
+// links inside the two previews open through this page
+window.erOpen=u=>{const a=document.createElement('a');a.href=u;a.target='_blank';a.rel='noopener noreferrer';document.body.append(a);a.click();a.remove()};
+const put=(id,w,h,s)=>{const b=$(id+' .win'),f=$(id+' iframe');b.style.width=w*s+'px';b.style.height=h*s+'px';f.style.width=w+'px';f.style.height=h+'px';f.style.transform=s===1?'none':`scale(${s})`};
+function fit(){
+  const W=document.documentElement.clientWidth,H=innerHeight,small=W<=640;
+  document.body.classList.toggle('one',small);
+  if(small){$('#web').hidden=true;$('#tel').hidden=false;put('#tel',W,H,1);return}
+  $('#web').hidden=view==='tel';$('#tel').hidden=view==='web';
+  const room=H-64-40,wide=W>=1000;
+  document.querySelectorAll('#bar button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===view));
+  const ph=Math.min(1,Math.max(.62,(room-12)/844));
+  if(view==='both'){put('#tel',390,844,ph);const a=wide?W-390*ph-28-60:W-40,s=Math.min(1,a/1440,wide?room/900:9);put('#web',1440,900,s)}
+  if(view==='web'){const s=Math.min(1,(W-40)/1440);put('#web',Math.max(1440,W-40),Math.max(700,Math.min(1000,room/s)),s)}
+  if(view==='tel')put('#tel',390,844,ph);
+}
+$('#bar').addEventListener('click',e=>{const b=e.target.closest('button');if(b){view=b.dataset.v;fit();scrollTo(0,0)}});
+addEventListener('resize',fit);fit();
+}
+</script>
+</body>
+</html>

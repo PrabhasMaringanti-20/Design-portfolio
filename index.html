@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<!--
+  THE HOMEPAGE
+  This file is only the skeleton. To change words, posters, pictures, films or
+  links, open content.js. Each part below says which number to look for there.
+  Only the next block, the name in the browser tab and in Google, is changed here.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+
+  <!-- CHANGE HERE: browser tab, Google result, and the preview when you share the link -->
+  <title>Prabhas Maringanti, app, brand, poster and illustration design</title>
+  <meta name="description" content="Prabhas Maringanti is a designer who can also build it: apps, websites, brands, posters, illustrations and films.">
+  <meta property="og:title" content="Prabhas Maringanti, app, website and poster design">
+  <meta property="og:description" content="Apps, websites and posters, designed and built.">
+  <meta property="og:image" content="img/web/01-home.webp">
+
+  <meta name="theme-color" content="#0b1013">
+  <link rel="preload" href="fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <!-- opens in bright or dark mode, whichever the visitor used last -->
+  <script>document.documentElement.dataset.theme=(()=>{try{return localStorage.theme}catch{}})()||(matchMedia('(prefers-color-scheme:light)').matches?'light':'dark')</script>
+  <link rel="stylesheet" href="css/site.css">
+  <link rel="stylesheet" href="css/home.css">
+  <link rel="stylesheet" href="css/words.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- MENU: content.js, 2 -->
+<header class="top">
+  <a class="nm" href="#top" data-text="details.name"></a>
+  <nav aria-label="Main">
+    <a class="opt" href="#work" data-text="menu.websites"></a>
+    <a class="opt" href="#graphics" data-text="menu.brands"></a>
+    <a class="opt" href="#posters" data-text="menu.posters"></a>
+    <a class="opt" href="#illustration" data-text="menu.illustrations"></a>
+    <a class="opt" href="#motion" data-text="menu.films"></a>
+    <button class="sun" id="mode" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="s"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2M12 19.500v2M2.500 12h2M19.500 12h2M5.300 5.300l1.400 1.400M17.300 17.300l1.400 1.400M5.300 18.700l1.400-1.400M17.300 6.700l1.400-1.400"/></g><path class="m" d="M20 14.200A8.200 8.200 0 0 1 9.800 4a8.200 8.200 0 1 0 10.200 10.200z"/></svg></button>
+    <a class="btn" href="#contact" data-text="menu.button"></a>
+  </nav>
+</header>
+
+<main id="main">
+
+  <!-- OPENING: content.js, 3. How the words move: css/words.css -->
+  <section class="open" id="top" aria-label="Introduction">
+    <div class="cam">
+      <div class="wall" aria-hidden="true"></div>
+      <div class="shade"></div>
+      <div class="say">
+        <h1 id="hello">
+          <span aria-hidden="true" data-text="opening.firstLine"></span>
+          <span class="fx" aria-hidden="true"><span class="roll"></span><span class="kit"></span></span>
+        </h1>
+        <p class="lead" data-text="opening.intro"></p>
+        <div class="acts">
+          <a class="btn" href="#contact" data-text="opening.mainButton"></a>
+          <a class="btn ghost" href="#work" data-text="opening.secondButton"></a>
+          <button class="still" id="still" aria-pressed="false">Pause motion</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WEBSITES: content.js, 4 -->
+  <section id="work" data-needs="websites">
+    <div class="hd"><div><h2 data-text="websites.heading"></h2></div></div>
+    <div class="live">
+      <div class="names" id="names" role="group" aria-label="Projects"></div>
+      <div class="fr">
+        <div class="win"><div class="body"></div></div>
+        <div class="abt"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="graphics">
+    <!-- BRANDS: content.js, 5. The moving drawings: js/brand-scenes.js -->
+    <div data-needs="brands">
+    <div class="hd">
+      <div>
+        <h2 data-text="brands.heading"></h2>
+        <p class="lead q" data-text="brands.intro"></p>
+      </div>
+    </div>
+    <div class="names row" id="bnames" role="group" aria-label="Brands"></div>
+    <div class="brands one-up" id="brands"></div>
+    </div>
+
+    <!-- REAL LIFE PHOTOS: content.js, 6 -->
+    <div class="sub" data-needs="realLife">
+    <div class="hd">
+      <div>
+        <h2 data-text="realLife.heading"></h2>
+      </div>
+    </div>
+    <div class="wild" id="wild"></div>
+    </div>
+
+    <!-- GRAPHICS: content.js, 7 -->
+    <div class="sub" data-needs="graphics">
+    <div class="hd">
+      <div>
+        <h2 data-text="graphics.heading"></h2>
+      </div>
+      <div class="hx"><button class="ar" data-go="-1" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m6-6-6 6 6 6"/></svg></button>
+      <button class="ar" data-go="1" aria-label="More"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button></div>
+    </div>
+    <div class="strip" data-list="graphics"></div>
+    </div>
+  </section>
+
+  <!-- POSTERS: content.js, 8 -->
+  <section id="posters" data-needs="posters">
+    <div class="hd">
+      <div>
+        <h2 data-text="posters.heading"></h2>
+        <p class="lead q" data-text="posters.intro"></p>
+      </div>
+      <div class="hx"><button class="ar" data-go="-1" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m6-6-6 6 6 6"/></svg></button>
+      <button class="ar" data-go="1" aria-label="More"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button></div>
+    </div>
+    <div class="strip" data-list="posters"></div>
+  </section>
+
+  <!-- POSTER MAKER: content.js, 9. The patterns: js/poster-maker.js -->
+  <section id="make">
+    <div class="wide maker">
+      <div>
+        <h2 data-text="posterMaker.heading"></h2>
+        <p class="lead" style="margin-top:22px" data-text="posterMaker.intro"></p>
+        <label for="pn" data-text="posterMaker.label"></label>
+        <input id="pn" maxlength="34" autocomplete="off">
+        <div class="sw" role="group" aria-label="Poster colour"></div>
+        <div class="acts">
+          <button class="btn" id="redraw" data-text="posterMaker.newButton"></button>
+          <button class="btn ghost" id="save" data-text="posterMaker.saveButton"></button>
+        </div>
+      </div>
+      <div id="made" aria-live="off"></div>
+    </div>
+  </section>
+
+  <!-- ILLUSTRATIONS: content.js, 10 -->
+  <section id="illustration" data-needs="illustrations">
+    <div class="hd">
+      <div>
+        <h2 data-text="illustrations.heading"></h2>
+        <p class="lead q" data-text="illustrations.intro"></p>
+      </div>
+      <div class="hx"><button class="ar" data-go="-1" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m6-6-6 6 6 6"/></svg></button>
+      <button class="ar" data-go="1" aria-label="More"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button></div>
+    </div>
+    <div class="strip" data-list="illustrations"></div>
+  </section>
+
+  <!-- FILMS: content.js, 11 -->
+  <section id="motion" data-needs="films">
+    <div class="hd">
+      <div>
+        <h2 data-text="films.heading"></h2>
+        <p class="lead q" data-text="films.intro"></p>
+      </div>
+      <div class="hx"><button class="ar" data-go="-1" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m6-6-6 6 6 6"/></svg></button>
+      <button class="ar" data-go="1" aria-label="More"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button></div>
+    </div>
+    <div class="strip" data-list="films"></div>
+  </section>
+
+  <!-- QUOTE: content.js, 12 -->
+  <section class="light" id="services" data-needs="quote">
+    <div class="wide">
+      <h2 data-text="quote.heading"></h2>
+      <p class="lead q" style="margin-top:20px" data-text="quote.intro"></p>
+    </div>
+    <div class="menu" id="picks" role="group" aria-label="What you need"></div>
+    <div class="wide order">
+      <p id="order" role="status"></p>
+      <a class="btn" href="#contact" data-text="quote.button"></a>
+    </div>
+  </section>
+
+  <!-- STEPS: content.js, 13 -->
+  <section data-needs="steps">
+    <div class="wide steps">
+      <h2 data-text="steps.heading"></h2>
+      <ol id="steps"></ol>
+    </div>
+  </section>
+
+  <!-- REVIEWS: content.js, 14. Hidden until there is one -->
+  <section id="reviews" data-needs="reviews"><div class="wide quotes"></div></section>
+
+  <!-- ABOUT: content.js, 15 -->
+  <section id="about">
+    <div class="wide about">
+      <h2 data-text="about.heading"></h2>
+      <div>
+        <p class="lead" data-text="about.intro"></p>
+        <p class="q" data-text="about.text"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT: content.js, 16. Email and links: 1 -->
+  <section id="contact">
+    <div class="wide brief">
+      <div>
+        <h2 data-text="contact.heading"></h2>
+        <p class="lead q" style="margin-top:22px" data-text="contact.intro"></p>
+        <ul class="direct" id="direct"></ul>
+      </div>
+      <form id="brief">
+        <fieldset>
+          <legend data-text="contact.question1"></legend>
+          <div class="seg" id="need"></div>
+        </fieldset>
+        <label for="what" data-text="contact.question2"></label>
+        <textarea id="what" required></textarea>
+        <label for="when" data-text="contact.question3"></label>
+        <input id="when">
+        <div class="acts" style="margin-top:4px">
+          <button class="btn" id="send" data-text="contact.sendButton"></button>
+          <button class="btn ghost" type="button" id="wa" hidden data-text="contact.whatsappButton"></button>
+          <button class="btn ghost" type="button" id="copy" data-text="contact.copyButton"></button>
+        </div>
+        <p id="said" role="status"></p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<!-- FOOTER: content.js, 17 -->
+<footer>
+  <span data-text="footer.left"></span>
+  <span data-text="footer.credits"></span>
+</footer>
+
+<!-- the large view when someone taps a picture -->
+<dialog id="box2" aria-label="Larger picture">
+  <div class="view"></div>
+  <div class="bar">
+    <span></span>
+    <div>
+      <button class="btn ghost" data-d="-1">Previous</button>
+      <button class="btn ghost" data-d="1">Next</button>
+      <button class="btn" data-d="0">Close</button>
+    </div>
+  </div>
+</dialog>
+
+<script src="content.js"></script>         <!-- your words, pictures and links -->
+<script src="js/poster-maker.js"></script> <!-- draws the "type your name" posters -->
+<script src="js/brand-scenes.js"></script> <!-- draws the seven playable brands -->
+<script src="js/words.js"></script>        <!-- makes the big words move -->
+<script src="js/site.js"></script>         <!-- menu and bright/dark mode, on every page -->
+<script src="js/home.js"></script>         <!-- puts content.js on the page -->
+</body>
+</html>

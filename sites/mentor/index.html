@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Website with Modal Forms</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        margin: 0;
+        padding: 0;
+        background-color: #ffffff;
+      }
+
+      .top-bar {
+        display: flex;
+        justify-content: center;
+        align-items: center; /* Green background */
+        color: black;
+        font-weight: bold;
+        margin-top: 0%;
+        margin-bottom: 3%;
+        padding: 50px 20px;
+        background-color: #ffffff;
+      }
+
+      .logo {
+        font-size: 24px;
+        font-weight: bold;
+        margin-right: 40%;
+      }
+
+      nav ul {
+        margin-right: 20%;
+        list-style-type: none;
+        padding: 0;
+        margin: 0;
+      }
+
+      nav ul li {
+        display: inline;
+        margin: 0 15px;
+      }
+
+      nav ul li a {
+        color: black;
+        text-decoration: none;
+      }
+
+      main {
+        padding: 20px;
+        text-align: center; /* Center content in the main section */
+        padding-bottom: 3%;
+      }
+
+      h2 {
+        margin: 20px 0;
+      }
+
+      .toggle-btn {
+        background-color: #a322ff; /* Changed to green */
+        color: white;
+        padding: 10px 20px;
+        border: none;
+        cursor: pointer;
+        margin: 10px 5px; /* Margin on left and right */
+      }
+
+      .toggle-btn:hover {
+        background-color: #4a077a; /* Darker green on hover */
+        color: white;
+      }
+
+      /* Home section styling */
+      #home {
+        margin-top: 2%;
+        display: flex;
+        width: 100%;
+        height: 100vh; /* Full viewport height */
+      }
+
+      .home-left {
+        flex: 1; /* 50% width */
+        display: flex;
+        flex-direction: column; /* Stack elements vertically */
+        justify-content: center; /* Center content vertically */
+        align-items: center; /* Center content horizontally */
+        padding: 20px;
+      }
+
+      .home-left-buttons {
+        display: flex; /* Use flex to position buttons side by side */
+        margin-top: 20px; /* Add some spacing */
+        border-radius: 15px;
+      }
+
+      .home-right {
+        flex: 1; /* 50% width */
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background-color: transparent; /* Optional background color for right section */
+      }
+
+      .home-right img {
+        max-width: 100%; /* Responsive image */
+        height: auto;
+        margin-right: 10%;
+      }
+
+      .modal {
+        display: none;
+        position: fixed;
+        z-index: 1;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 130%;
+        overflow: auto;
+        background-color: rgba(0, 0, 0, 0.5);
+        top: -20%;
+      }
+
+      .modal-content {
+        background-color: #fefefe;
+        margin: 15% auto;
+        padding: 20px;
+        border: 1px solid #888;
+        width: 300px;
+        text-align: center;
+      }
+
+      .close {
+        color: #aaa;
+        float: right;
+        font-size: 28px;
+        font-weight: bold;
+      }
+
+      .close:hover,
+      .close:focus {
+        color: black;
+        text-decoration: none;
+        cursor: pointer;
+      }
+
+      footer {
+        background-color: #a322ff; /* Changed to green */
+        color: rgb(0, 0, 0);
+        text-align: center;
+        padding: 10px 0;
+        bottom: 0;
+        width: 100%;
+      }
+
+      input[type="text"],
+      input[type="email"],
+      input[type="password"],
+      input[type="options"] {
+        width: 90%;
+        padding: 10px;
+        margin: 10px 0;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+      }
+
+      h5 {
+        padding: 0px 150px;
+      }
+
+      button[type="submit"] {
+        background-color: #a322ff; /* Changed to green */
+        color: white;
+        border: none;
+        padding: 10px;
+        width: 95%;
+        cursor: pointer;
+        margin-top: 10px;
+        border-radius: 15 px;
+      }
+
+      button[type="submit"]:hover {
+        background-color: #a322ff; /* Darker green on hover */
+      }
+
+      .google-signin {
+        border-radius: 15px;
+        font-weight: bold;
+        margin-top: 20px;
+      }
+
+      /* Toast notification styles */
+      .toast {
+        visibility: hidden;
+        min-width: 250px;
+        background-color: #a322ff;
+        color: #000000;
+        box-shadow: 4px 4px 10px 2px rgba(0, 0, 0, 0.5);
+        text-align: center;
+        border-radius: 2px;
+        padding: 8px 16px; /* Reduced vertical padding */
+        position: fixed;
+        z-index: 1;
+        left: 80%;
+        top: 30px; /* Position at the top */
+        transform: translateX(-50%);
+        font-size: 14px; /* Adjusted font size */
+        font-size: 16px; /* Adjusted font size */
+        font-weight: bolder;
+      }
+
+      .toast.show {
+        visibility: visible;
+        -webkit-animation: fadein 0.5s, fadeout 0.5s 2.5s;
+        animation: fadein 0.5s, fadeout 0.5s 2.5s;
+      }
+
+      @-webkit-keyframes fadein {
+        from {
+          bottom: 0;
+          opacity: 0;
+        }
+        to {
+          bottom: 30px;
+          opacity: 1;
+        }
+      }
+
+      @keyframes fadein {
+        from {
+          bottom: 0;
+          opacity: 0;
+        }
+        to {
+          bottom: 30px;
+          opacity: 1;
+        }
+      }
+
+      @-webkit-keyframes fadeout {
+        from {
+          bottom: 30px;
+          opacity: 1;
+        }
+        to {
+          bottom: 0;
+          opacity: 0;
+        }
+      }
+
+      @keyframes fadeout {
+        from {
+          bottom: 30px;
+          opacity: 1;
+        }
+        to {
+          bottom: 0;
+          opacity: 0;
+        }
+      }
+
+      /* Education Section */
+      #education {
+        width: 100%; /* Full width */
+        padding: 5px; /* Padding for better appearance */
+        height: 30px; /* Height of the select box */
+        border: 1px solid #ccc; /* Border styling */
+        border-radius: 5px; /* Rounded corners */
+        background-color: #ffffff; /* Background color */
+        margin-top: 5px; /* Space between label and dropdown */
+      }
+
+      /* Gender Section */
+      .gender-section {
+        display: flex;
+        margin-top: 10px; /* Space above gender section */
+      }
+
+      .gender-section div {
+        margin-top: 5px; /* Space between radio buttons */
+      }
+
+      /* Radio Button Styles */
+      input[type="radio"] {
+        margin-right: 0px; /* Space between radio button and label */
+      }
+
+      /* Responsive Design */
+      @media (max-width: 600px) {
+        body {
+          padding: 10px; /* Reduced padding on smaller screens */
+        }
+
+        #education {
+          height: 25px; /* Adjusted height for smaller screens */
+        }
+      }
+      .GenderLabel {
+        padding-top: 3%;
+      }
+
+      section {
+        height: 100vh; /* Set height for demo purposes */
+        padding: 20px;
+        border: 1px solid #ccc;
+      }
+      .top-bar {
+        padding: 10px;
+        position: fixed;
+        width: 100%;
+        z-index: 1000;
+      }
+      nav ul {
+        list-style-type: none;
+        display: flex;
+        gap: 15px;
+      }
+      nav a {
+        text-decoration: none;
+        color: #007bff;
+      }
+      nav a:hover {
+        text-decoration: underline;
+      }
+
+      #about,
+      #help,
+      #contact {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+
+      #about,
+      #help,
+      #contact p {
+        padding: 10px 200px;
+        font-size: 22px;
+      }
+
+      .content ul {
+        list-style-type: none;
+      }
+    </style>
+  <style>/* preview copy only: stops text being cut off */
+*{box-sizing:border-box}body{overflow-x:hidden}section{height:auto!important;min-height:100vh}.home-left,.home-right{min-width:0}.home-right img{width:100%;height:auto;margin:0}
+@media(max-width:700px){.top-bar{position:static!important;display:block!important;text-align:center;padding:12px 0!important}nav ul li{margin:0 4px!important}section{min-height:0!important;padding:32px 12px!important}#home{flex-direction:column}header,nav ul{flex-wrap:wrap;justify-content:center;margin:0!important;padding:6px!important}.home-left{padding:12px}}
+</style></head>
+  <body>
+    <div class="top-bar">
+      <div class="logo">AIMentorHub.ai</div>
+      <nav>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#help">Help</a></li>
+          <li><a href="#contact">Contact Us</a></li>
+          <li><a href="#more">More</a></li>
+        </ul>
+      </nav>
+    </div>
+    <main>
+      <section id="home">
+        <div class="home-left">
+          <h2>Empower Your Learning Journey with AI</h2>
+          <h3>
+            Welcome to AIMentorHub.ai, your AI-powered learning companion.
+             We leverage advanced AI algorithms to provide you with customized recommendations, assessments, and interactive experiences that fit your unique learning style and goals.
+              Get started on a smarter learning path today!
+          </h3>
+          <div class="home-left-buttons">
+            <button
+              style="border-radius: 15px; font-weight: bold"
+              class="toggle-btn"
+              onclick="toggleModal('signupForm')"
+            >
+              Sign Up
+            </button>
+            <button
+              style="border-radius: 15px; font-weight: bold"
+              class="toggle-btn"
+              onclick="toggleModal('loginForm')"
+            >
+              Login
+            </button>
+          </div>
+        </div>
+        <div class="home-right">
+          <!-- <img src="home.webp" alt="Logo" /> -->
+          <img src="home.webp" alt="Logo" />
+        </div>
+      </section>
+
+      <section id="about">
+        <div class="content">
+          <h2>About</h2>
+          <br />
+          <p>
+            By narrowing the recruitment radius to 15-20 kilometers,
+            organizations can leverage the advantages of a local workforce. This
+            approach minimizes commute times, enhances work-life balance, and
+            contributes to a more sustainable and environmentally friendly
+            employment model. The localized hiring strategy provides an
+            opportunity to embrace and celebrate diversity within the community.
+            Organizations can implement inclusive practices that reflect the
+            varied backgrounds and experiences of the local workforce, thereby
+            fostering a rich and dynamic working environment.
+          </p>
+        </div>
+      </section>
+
+      <section id="help">
+        <div class="content">
+          <h2>Help</h2>
+          <br />
+          <h3>AI E-learning Support</h3>
+          <p>
+            At AI E-learning, we strive to provide comprehensive assistance to all
+            our users. Here's how we can help:
+          </p>
+          <ul>
+            <li>
+              <strong>Frequently Asked Questions (FAQs):</strong> Find answers
+              to common queries regarding our platform's functionalities, user
+              guidelines, and account management.
+            </li>
+            <li>
+              <strong>Contact Customer Support:</strong> Reach out to our
+              dedicated support team for personalized assistance. We're
+              available via email and phone to address any concerns or technical
+              issues promptly.
+            </li>
+            <li>
+              <strong>Guides and Tutorials:</strong> Access our detailed guides
+              and tutorials to navigate through the platform's features
+              seamlessly. Learn how to create listings, search for jobs, or post
+              work opportunities effectively.
+            </li>
+            <li>
+              <strong>Community Forum:</strong> Engage with fellow users, share
+              insights, and participate in discussions within our community
+              forum. It's a space to connect, exchange ideas, and seek advice.
+            </li>
+            <li>
+              <strong>Feedback and Suggestions:</strong> Your feedback matters!
+              Share your thoughts and suggestions to help us improve our
+              platform and enhance your experience.
+            </li>
+          </ul>
+          <p>
+            For immediate assistance, please check our FAQs or contact our
+            support team.
+          </p>
+        </div>
+      </section>
+
+     /*<section id="contact">*
+      
+      </section>
+
+      <!-- Sign Up Form -->
+      <div id="signupForm" class="modal">
+        <div class="modal-content">
+          <span class="close" onclick="toggleModal('signupForm')">&times;</span>
+          <h3>Sign Up</h3>
+          <input type="text" id="userName" placeholder="User Name" required />
+          <input type="email" id="signupEmail" placeholder="Email" required />
+          <input
+            type="password"
+            id="signupPassword"
+            placeholder="Password"
+            required
+          />
+          <!-- Education Section -->
+          <select id="education" name="education" required>
+            <option value="Education">Select your 'Education level'</option>
+            <option value="schooling">Schooling</option>
+            <option value="intermediate">Intermediate</option>
+            <option value="engineering">Engineering</option>
+          </select>
+
+          <!-- Gender Section -->
+          <p style="font-weight: bold">Gender:</p>
+          <div class="gender-section">
+            <div>
+              <input
+                type="radio"
+                id="male"
+                name="gender"
+                value="male"
+                required
+              />
+              <label for="male">Male</label>
+            </div>
+            <div>
+              <input
+                type="radio"
+                id="female"
+                name="gender"
+                value="female"
+                required
+              />
+              <label for="female">Female</label>
+            </div>
+            <div>
+              <input
+                type="radio"
+                id="prefer-not-to-say"
+                name="gender"
+                value="prefer-not-to-say"
+                required
+              />
+              <label for="prefer-not-to-say">Prefer not to say</label>
+            </div>
+          </div>
+          <p id="signupErrorMessage" style="color: red"></p>
+          <button type="submit" onclick="handleSignup()">Sign Up</button>
+          <p>
+            If you already have an account,
+            <a
+              href="#"
+              id="loginLink"
+              onclick="toggleModal('loginForm'); toggleModal('signupForm');"
+              >Login</a
+            >
+          </p>
+          <!-- Google Sign-In Button -->
+          <div class="google-signin">
+            <h2>Or Sign In with Google</h2>
+            <button
+              style="
+                color: #ffffff;
+                border: none;
+                padding: 12px;
+                background-color: #a322ff;
+                border-radius: 15px;
+                font-weight: bold;
+              "
+              id="googleSignInBtn"
+            >
+              Sign in with Google
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Login Form -->
+      <div id="loginForm" class="modal">
+        <div class="modal-content">
+          <span class="close" onclick="toggleModal('loginForm')">&times;</span>
+          <h3>Login</h3>
+          <input type="email" id="loginEmail" placeholder="Email" required />
+          <input
+            type="password"
+            id="loginPassword"
+            placeholder="Password"
+            required
+          />
+          <p id="loginErrorMessage" style="color: red"></p>
+          <button type="submit" onclick="handleLogin()">Login</button>
+          <p>
+            Don't have an account?
+            <a
+              href="#"
+              id="signupLink"
+              onclick="toggleModal('signupForm'); toggleModal('loginForm');"
+              >Sign Up</a
+            >
+          </p>
+        </div>
+      </div>
+
+      <!-- Toast notification container -->
+      <div id="toastContainer"></div>
+    </main>
+
+    <footer>
+      <p>&copy; 2024 Your Company. All rights reserved.</p>
+    </footer>
+    
+    
+
+    <script>
+      
+
+      function toggleModal(modalId) {
+        const modal = document.getElementById(modalId);
+        modal.style.display =
+          modal.style.display === "block" ? "none" : "block";
+      }
+
+      window.onclick = function (event) {
+        if (event.target.classList.contains("modal")) {
+          event.target.style.display = "none";
+        }
+      };
+
+      function handleSignup(){showToast("Preview only. Nothing was sent.")}
+      function handleLogin(){showToast("Preview only. Nothing was sent.")}
+
+      function showToast(message) {
+        const toastContainer = document.getElementById("toastContainer");
+        const toast = document.createElement("div");
+        toast.className = "toast";
+        toast.innerHTML = message;
+        toastContainer.appendChild(toast);
+
+        setTimeout(() => {
+          toast.className = "toast show";
+        }, 100);
+
+        setTimeout(() => {
+          toast.className = "toast";
+          toastContainer.removeChild(toast);
+        }, 3000);
+      }
+
+      document.querySelectorAll("nav a").forEach((anchor) => {
+        anchor.addEventListener("click", function (e) {
+          e.preventDefault();
+
+          const targetId = this.getAttribute("href");
+          const targetElement = document.querySelector(targetId);
+
+          if (targetElement) {
+            window.scrollTo({
+              top: targetElement.offsetTop,
+              behavior: "smooth",
+            });
+          }
+        });
+      });
+    </script>
+  </body>
+</html>
