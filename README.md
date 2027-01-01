@@ -5,6 +5,8 @@ It is numbered in the same order as the page.
 
 There is nothing to install or build. Double-click `index.html` to see the site. After a change, save the file and refresh the page.
 
+**See it live:** https://prabhasmaringanti-20.github.io/Design-portfolio/
+
 ## Where to change what
 
 | I want to change | Open | Look for |
